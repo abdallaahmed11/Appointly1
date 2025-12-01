@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-// (نفس الـ imports السابقة)
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/alternative_payment_viewmodel.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/views/booking_confirmation_view.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/viewmodels/alternative_payment_viewmodel.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/views/booking_confirmation_view.dart';
 
 class InstaPayView extends StatelessWidget {
   final ServiceProvider provider;
@@ -15,7 +14,6 @@ class InstaPayView extends StatelessWidget {
   final String selectedTime;
   final double totalPrice;
   final String? discountCode;
-
   const InstaPayView({
     Key? key,
     required this.provider, required this.service, required this.selectedDate,
@@ -24,9 +22,7 @@ class InstaPayView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ألوان إنستا باي (تدرج)
     final Color instaPrimary = Color(0xFF4A148C); // Deep Purple
-
     return ChangeNotifierProvider(
       create: (ctx) => AlternativePaymentViewModel(
         provider: provider, service: service, selectedDate: selectedDate,

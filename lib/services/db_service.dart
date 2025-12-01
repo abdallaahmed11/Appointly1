@@ -1,17 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-// استيراد كل الموديلات المطلوبة
-import 'package:ahjizzzapp/models/quick_category.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/models/top_rated_provider.dart';
-import 'package:ahjizzzapp/models/booking_model.dart';
-import 'package:ahjizzzapp/models/review_model.dart';
-import 'package:ahjizzzapp/models/discount_model.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/models/quick_category.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/models/top_rated_provider.dart';
+import 'package:Appointly/models/booking_model.dart';
+import 'package:Appointly/models/review_model.dart';
+import 'package:Appointly/models/discount_model.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
 
 class DbService {
-  // (مراجع الـ Collections كما هي)
   final CollectionReference _categoriesCollection =
   FirebaseFirestore.instance.collection('categories');
   final CollectionReference _providersCollection =
@@ -26,7 +24,6 @@ class DbService {
   FirebaseFirestore.instance.collection('discounts');
 
 
-  // --- (كل الدوال السابقة كما هي) ---
   Future<List<QuickCategory>> getCategories() async {
     try {
       print("DbService: Fetching categories from Firestore...");
@@ -250,9 +247,9 @@ class DbService {
     }
   }
 
-  // --- دوال التقييمات (Reviews) ---
+  //  --- Reviews Functions ---
 
-  // **** دالة حفظ التقييم (مُحدثة باستخدام Transaction) ****
+  // **** Evaluation saving function (updated using Transaction) ****
   Future<void> submitReview({
     required String bookingId,
     required String providerId,
@@ -263,18 +260,15 @@ class DbService {
     required String reviewText,
   }) async {
 
-    // 1. تحديد المراجع للمستندات اللي هنشتغل عليها
     final DocumentReference providerDocRef = _providersCollection.doc(providerId);
-    final DocumentReference reviewDocRef = _reviewsCollection.doc(); // مستند تقييم جديد
-    final DocumentReference bookingDocRef = _bookingsCollection.doc(bookingId); // مستند الحجز
+    final DocumentReference reviewDocRef = _reviewsCollection.doc();
+    final DocumentReference bookingDocRef = _bookingsCollection.doc(bookingId);
 
     print("DbService: Starting review submission transaction for booking: $bookingId");
 
-    // 2. استخدام Transaction لضمان تنفيذ كل العمليات معًا
     try {
       await FirebaseFirestore.instance.runTransaction((transaction) async {
 
-        // 2a. قراءة البيانات الحالية لمزود الخدمة
         DocumentSnapshot providerSnapshot = await transaction.get(providerDocRef);
         if (!providerSnapshot.exists) {
           throw Exception("Provider document not found!");
@@ -282,17 +276,13 @@ class DbService {
 
         Map<String, dynamic> providerData = providerSnapshot.data() as Map<String, dynamic>? ?? {};
 
-        // جلب التقييم القديم وعدد المراجعات (مع قيم افتراضية آمنة)
         double currentRating = (providerData['rating'] as num?)?.toDouble() ?? 0.0;
         int currentReviewsCount = (providerData['reviews'] as int?) ?? 0;
 
-        // 2b. حساب المتوسط الجديد
-        // (التقييم القديم * عدد المراجعات القديم) + التقييم الجديد / (عدد المراجعات + 1)
         double newRating =
             ((currentRating * currentReviewsCount) + rating) / (currentReviewsCount + 1);
         int newReviewsCount = currentReviewsCount + 1;
 
-        // 2c. كتابة التقييم الجديد في مجموعة 'reviews'
         transaction.set(reviewDocRef, {
           'bookingId': bookingId,
           'providerId': providerId,
@@ -304,13 +294,11 @@ class DbService {
           'createdAt': FieldValue.serverTimestamp(),
         });
 
-        // 2d. تحديث مستند مزود الخدمة بالتقييم الجديد وعدد المراجعات الجديد
         transaction.update(providerDocRef, {
-          'rating': newRating, // المتوسط الجديد
-          'reviews': newReviewsCount, // العدد الجديد
+          'rating': newRating,
+          'reviews': newReviewsCount,
         });
 
-        // 2e. تحديث حالة الحجز إلى 'rated'
         transaction.update(bookingDocRef, {
           'status': 'rated',
         });
@@ -321,13 +309,11 @@ class DbService {
 
     } catch (e) {
       print("Error submitting review transaction: $e");
-      // إذا فشلت الـ Transaction، Firestore بيعمل rollback تلقائيًا
       throw Exception("Could not submit review.");
     }
   }
   // **********************************
 
-  // (دالة updateBookingStatus كما هي - للتعامل مع الإلغاء)
   Future<void> updateBookingStatus(String bookingId, String newStatus) async {
     try {
       print("DbService: Updating booking $bookingId status to $newStatus");
@@ -341,7 +327,6 @@ class DbService {
     }
   }
 
-  // (دالة getReviewsByUser كما هي)
   Future<List<ReviewModel>> getReviewsByUser(String userId, {int limit = 20}) async {
     try {
       print("DbService: Fetching reviews for user ID: $userId");
@@ -364,7 +349,6 @@ class DbService {
     }
   }
 
-  // (دالة getReviewsForProvider كما هي)
   Future<List<ReviewModel>> getReviewsForProvider(String providerId, {int limit = 5}) async {
     try {
       print("DbService: Fetching reviews for provider ID: $providerId");
@@ -387,7 +371,6 @@ class DbService {
     }
   }
 
-  // (دالة getProviderById كما هي)
   Future<ServiceProvider?> getProviderById(String providerId) async {
     try {
       print("DbService: Fetching provider by ID: $providerId");
@@ -404,7 +387,6 @@ class DbService {
     }
   }
 
-  // (دالة searchProviders كما هي)
   Future<List<ServiceProvider>> searchProviders(String query) async {
     if (query.isEmpty) {
       return [];
@@ -430,7 +412,6 @@ class DbService {
     }
   }
 
-  // (دالة validateDiscountCode كما هي)
   Future<DiscountModel?> validateDiscountCode(String code) async {
     try {
       print("DbService: Validating discount code: $code");
@@ -458,10 +439,9 @@ class DbService {
       DocumentSnapshot doc = await _usersCollection.doc(uid).get();
       if (doc.exists) {
         Map<String, dynamic> data = doc.data() as Map<String, dynamic>? ?? {};
-        // الدور الافتراضي يكون 'user' إذا لم يكن الحقل موجودًا
         return data['role'] as String? ?? 'user';
       }
-      return 'guest'; // إذا لم يجد المستخدم (رغم أنه يجب أن يكون موجودًا بعد اللوجين)
+      return 'guest';
     } catch (e) {
       print("Error fetching user role: $e");
       return 'user';
@@ -475,9 +455,9 @@ class DbService {
     required String imageUrl,
     required String priceIndicator,
     required String distance,
-    double rating = 0.0, // تقييم مبدئي
-    int reviews = 0,     // عدد مراجعات مبدئي
-    bool isTopRated = false, // افتراضي
+    double rating = 0.0,
+    int reviews = 0,
+    bool isTopRated = false,
   }) async {
     try {
       print("DbService: Admin adding new provider: $name");
@@ -491,7 +471,7 @@ class DbService {
         'rating': rating,
         'reviews': reviews,
         'isTopRated': isTopRated,
-        'createdAt': FieldValue.serverTimestamp(), // اختياري: لمعرفة وقت الإضافة
+        'createdAt': FieldValue.serverTimestamp(),
       });
       print("DbService: Provider added successfully.");
     } catch (e) {
@@ -508,7 +488,6 @@ class DbService {
   }) async {
     try {
       print("DbService: Admin adding service '$serviceName' to $providerId");
-      // الوصول للـ Subcollection وإضافة مستند جديد
       await _providersCollection
           .doc(providerId)
           .collection('services')
@@ -525,7 +504,6 @@ class DbService {
   }
   // **********************************
 
-  // **** دالة جديدة: حذف خدمة من مزود ****
   Future<void> deleteServiceFromProvider({
     required String providerId,
     required String serviceId,
@@ -535,8 +513,8 @@ class DbService {
       await _providersCollection
           .doc(providerId)
           .collection('services')
-          .doc(serviceId) // تحديد مستند الخدمة
-          .delete(); // حذفه
+          .doc(serviceId)
+          .delete();
       print("DbService: Service deleted successfully.");
     } catch (e) {
       print("Error deleting service: $e");
@@ -544,7 +522,6 @@ class DbService {
     }
   }
   // **********************************
-  // --- الدوال المساعدة (Helper Functions) ---
   IconData _getIconFromString(String iconName) {
     switch (iconName.toLowerCase()) {
       case 'cut': return Icons.content_cut;

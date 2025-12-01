@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart'; // Import DbService
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart'; // Import DbService
 
 class SignUpViewModel extends ChangeNotifier {
   final AuthService _authService;

@@ -1,52 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/rate_service_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/services/db_service.dart'; // <-- استيراد
-import 'package:ahjizzzapp/services/auth_service.dart'; // <-- استيراد
-
-// **** تعديل الدالة ****
-// أصبحت تستقبل providerId أيضاً
+import 'package:Appointly/viewmodels/rate_service_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/services/auth_service.dart';
 void showRateServiceModal(BuildContext context, {
   required String bookingId,
-  required String providerId, // <-- إضافة ID المزود
+  required String providerId,
   required String providerName,
 }) {
   showModalBottomSheet(
     context: context,
-    isScrollControlled: true, // للسماح للنافذة بالارتفاع فوق الكيبورد
+    isScrollControlled: true,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)), // حواف دائرية
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (_) {
-      // **** تعديل الـ Provider ****
-      // توفير الـ ViewModel مع تمرير الخدمات والبيانات اللازمة
       return ChangeNotifierProvider(
         create: (ctx) => RateServiceViewModel(
-          dbService: ctx.read<DbService>(),     // تمرير DbService
-          authService: ctx.read<AuthService>(), // تمرير AuthService
+          dbService: ctx.read<DbService>(),
+          authService: ctx.read<AuthService>(),
           bookingId: bookingId,
-          providerId: providerId, // <-- تمرير ID المزود
+          providerId: providerId,
           providerName: providerName,
         ),
-        // الـ Widget الذي يعرض المحتوى
         child: RateServiceModalContent(),
       );
       // ----------------------------
     },
   );
 }
-// **********************
-
-// المحتوى الفعلي للنافذة المنبثقة
 class RateServiceModalContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // قراءة الـ ViewModel الذي تم توفيره في الأعلى
     final viewModel = Provider.of<RateServiceViewModel>(context);
-
     return Padding(
-      // Padding يتفاعل مع الكيبورد
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
         left: 20,
@@ -54,10 +42,9 @@ class RateServiceModalContent extends StatelessWidget {
         top: 20,
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min, // لجعل ارتفاع النافذة مناسباً للمحتوى
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 1. العنوان
           Text(
             'Rate Your Experience',
             textAlign: TextAlign.center,
@@ -70,8 +57,6 @@ class RateServiceModalContent extends StatelessWidget {
             style: TextStyle(color: Colors.grey[600]),
           ),
           SizedBox(height: 20),
-
-          // 2. شريط النجوم
           Center(
             child: StarRating(
               rating: viewModel.rating,
@@ -79,8 +64,6 @@ class RateServiceModalContent extends StatelessWidget {
             ),
           ),
           SizedBox(height: 20),
-
-          // 3. حقل كتابة التقييم
           TextField(
             controller: viewModel.reviewController,
             maxLines: 3,
@@ -97,8 +80,6 @@ class RateServiceModalContent extends StatelessWidget {
             ),
           ),
           SizedBox(height: 12),
-
-          // 4. عرض رسالة الخطأ (إذا وجدت)
           if (viewModel.errorMessage != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 8.0),
@@ -109,26 +90,22 @@ class RateServiceModalContent extends StatelessWidget {
               ),
             ),
 
-          // 5. زر "Submit Review"
+          //  "Submit Review"
           ElevatedButton(
             onPressed: viewModel.isLoading
-                ? null // تعطيل الزر أثناء التحميل
+                ? null
                 : () async {
-              // استدعاء دالة حفظ التقييم من الـ ViewModel
               bool success = await viewModel.submitReview();
               if (success && context.mounted) {
-                Navigator.of(context).pop(); // إغلاق الـ Modal عند النجاح
-                // إظهار رسالة تأكيد للمستخدم
+                Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Thank you for your review!')),
                 );
               }
             },
             style: ElevatedButton.styleFrom(
-              // (يستخدم الـ style من الـ Theme)
               padding: EdgeInsets.symmetric(vertical: 14),
             ),
-            // إظهار مؤشر تحميل أو نص الزر
             child: viewModel.isLoading
                 ? SizedBox(
                 height: 20,
@@ -136,14 +113,13 @@ class RateServiceModalContent extends StatelessWidget {
                 child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                 : Text('Submit Review', style: TextStyle(fontSize: 16)),
           ),
-          SizedBox(height: 20), // مسافة في الأسفل
+          SizedBox(height: 20),
         ],
       ),
     );
   }
 }
 
-// (Widget النجوم المساعد - كما هو)
 class StarRating extends StatelessWidget {
   final double rating;
   final ValueChanged<double> onRatingChanged;

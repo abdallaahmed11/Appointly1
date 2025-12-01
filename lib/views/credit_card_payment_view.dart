@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-// استيراد الموديلات والـ ViewModels والخدمات
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/credit_card_payment_viewmodel.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/views/booking_confirmation_view.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/viewmodels/credit_card_payment_viewmodel.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/views/booking_confirmation_view.dart';
 
 class CreditCardPaymentView extends StatelessWidget {
-  // البيانات المستلمة من شاشة BookingPaymentView
   final ServiceProvider provider;
   final ProviderServiceModel service;
   final DateTime selectedDate;
@@ -30,7 +28,6 @@ class CreditCardPaymentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // توفير الـ ViewModel لهذه الشاشة
     return ChangeNotifierProvider(
       create: (ctx) => CreditCardPaymentViewModel(
         provider: provider,
@@ -54,7 +51,6 @@ class CreditCardPaymentView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // (يمكن إضافة صورة كارت هنا)
                   SizedBox(height: 20),
                   _buildTextField(
                     controller: viewModel.cardHolderNameController,
@@ -94,7 +90,6 @@ class CreditCardPaymentView extends StatelessWidget {
                   ),
                   SizedBox(height: 40),
 
-                  // عرض رسالة الخطأ
                   if (viewModel.errorMessage != null)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12.0),
@@ -105,14 +100,12 @@ class CreditCardPaymentView extends StatelessWidget {
                       ),
                     ),
 
-                  // زر الدفع
                   ElevatedButton(
                     onPressed: viewModel.isLoading
                         ? null
                         : () async {
                       bool success = await viewModel.submitPayment();
                       if (success && context.mounted) {
-                        // نجح الدفع والحجز، اذهب لشاشة التأكيد
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
                             builder: (context) =>  BookingConfirmationView(),
@@ -135,7 +128,6 @@ class CreditCardPaymentView extends StatelessWidget {
     );
   }
 
-  // (ويدجت مساعد لحقل النص)
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,

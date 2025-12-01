@@ -7,7 +7,6 @@ class ServiceProvider {
   final double rating;
   final String price;
   final String distance;
-  // (يمكن إضافة حقل category هنا إذا احتجناه لاحقاً)
 
   ServiceProvider({
     required this.id,
@@ -18,18 +17,17 @@ class ServiceProvider {
     required this.distance,
   });
 
-  // **** دالة Factory جديدة لتحويل مستند Firestore إلى ServiceProvider ****
+  // **** New Factory function to convert a Firestore document to a ServiceProvider ****
   factory ServiceProvider.fromFirestore(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>? ?? {};
 
     return ServiceProvider(
       id: doc.id,
       name: data['name'] ?? 'Unnamed Provider',
-      image: data['imageUrl'] ?? '', // التأكد من استخدام اسم الحقل الصحيح 'imageUrl'
+      image: data['imageUrl'] ?? '',
       rating: (data['rating'] as num?)?.toDouble() ?? 0.0,
-      price: data['priceIndicator'] ?? 'N/A', // التأكد من استخدام اسم الحقل الصحيح
+      price: data['priceIndicator'] ?? 'N/A',
       distance: data['distance'] ?? 'Unknown distance',
     );
   }
-// ******************************************************************
 }

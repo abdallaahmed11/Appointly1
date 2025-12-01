@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-// Import ViewModel, Models, Services, Shared Resources, and next View
-import 'package:ahjizzzapp/viewmodels/service_list_viewmodel.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/views/provider_details_view.dart';
+import 'package:Appointly/viewmodels/service_list_viewmodel.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/views/provider_details_view.dart';
 
 class ServiceListView extends StatelessWidget {
-  // Receive category info when navigating to this screen
   final String categoryId; // Keep ID if needed for other potential logic
   final String categoryName;
 
@@ -21,8 +18,6 @@ class ServiceListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Provide the ViewModel specific to this screen instance,
-    // injecting the required DbService and category details.
     return ChangeNotifierProvider(
       create: (ctx) => ServiceListViewModel(
         ctx.read<DbService>(), // Read DbService instance from the parent Provider

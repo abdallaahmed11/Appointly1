@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/signup_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
+import 'package:Appointly/viewmodels/signup_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
 
 class SignUpView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // 1. استخدام "Consumer" لمراقبة التغييرات في الـ ViewModel
     return Consumer<SignUpViewModel>(
       builder: (context, viewModel, child) {
         return Scaffold(
           backgroundColor: kLightBackgroundColor,
-          // زر الرجوع
           appBar: AppBar(
             backgroundColor: kLightBackgroundColor,
             elevation: 0,
@@ -31,13 +29,13 @@ class SignUpView extends StatelessWidget {
                   SizedBox(height: 32),
 
                   Text(
-                    'Create Account', // [cite: 12]
+                    'Create Account',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Sign up to start booking services', // [cite: 13]
+                    'Sign up to start booking services',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                   ),
@@ -45,8 +43,8 @@ class SignUpView extends StatelessWidget {
 
                   _buildTextField(
                     controller: viewModel.nameController,
-                    label: 'Full Name', // [cite: 14]
-                    hint: 'Abdallah Ahmed', // [cite: 15]
+                    label: 'Full Name',
+                    hint: 'Renad Abdelhalim',
                   ),
                   SizedBox(height: 20),
                   _buildTextField(
@@ -71,7 +69,6 @@ class SignUpView extends StatelessWidget {
                   ),
                   SizedBox(height: 20),
 
-                  // إظهار رسالة الخطأ
                   if (viewModel.errorMessage != null)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10.0),
@@ -84,7 +81,6 @@ class SignUpView extends StatelessWidget {
 
                   SizedBox(height: 10),
 
-                  // زر إنشاء الحساب
                   ElevatedButton(
                     onPressed: viewModel.isLoading
                         ? null
@@ -112,14 +108,13 @@ class SignUpView extends StatelessWidget {
                   ),
                   SizedBox(height: 24),
 
-                  // رابط تسجيل الدخول
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Already have an account?", style: TextStyle(color: Colors.grey[600])), // [cite: 23]
+                      Text("Already have an account?", style: TextStyle(color: Colors.grey[600])),
                       TextButton(
                         onPressed: () {
-                          Navigator.of(context).pop(); // الرجوع لصفحة اللوجين
+                          Navigator.of(context).pop();
                         },
                         child: Text(
                           'Login', // [cite: 23]
@@ -140,7 +135,6 @@ class SignUpView extends StatelessWidget {
     );
   }
 
-  // --- (نفس الـ Widgets المساعدة من شاشة Login) ---
 
   Widget _buildLogo() {
     return Column(

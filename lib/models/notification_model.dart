@@ -6,7 +6,7 @@ class NotificationModel {
   final String title;
   final String body;
   final DateTime timestamp;
-  final bool isRead; // (اختياري: لتحديد إذا تمت قراءة التنبيه)
+  final bool isRead;
 
   NotificationModel({
     required this.id,

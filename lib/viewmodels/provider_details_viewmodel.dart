@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
-// استيراد الموديلات والخدمات المطلوبة
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/views/time_selection_view.dart';
-import 'package:ahjizzzapp/models/review_model.dart'; // (استيراد موديل التقييم)
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/views/time_selection_view.dart';
+import 'package:Appointly/models/review_model.dart';
 
-// **** موديل الخدمة: يُعرّف هنا لأنه خاص بهذه الواجهة ****
 class ProviderServiceModel {
   final String id;
   final String name;
   final String price;
-  final String duration; // e.g., "30 min"
-
+  final String duration;
   ProviderServiceModel({
     required this.id,
     required this.name,
@@ -19,18 +16,16 @@ class ProviderServiceModel {
     required this.duration,
   });
 }
-// *****************************************************
-
 class ProviderDetailsViewModel extends ChangeNotifier {
   final DbService _dbService;
   final ServiceProvider provider;
 
-  // --- الحالة (State) ---
-  bool _isLoading = true; // البدء بحالة التحميل
-  List<ProviderServiceModel> _services = []; // قائمة الخدمات الفعلية
-  List<ReviewModel> _reviews = []; // قائمة التقييمات
-  ProviderServiceModel? _selectedService; // الخدمة التي يختارها المستخدم
-  String? _errorMessage; // لعرض أي أخطاء
+  // ---  (State) ---
+  bool _isLoading = true;
+  List<ProviderServiceModel> _services = [];
+  List<ReviewModel> _reviews = [];
+  ProviderServiceModel? _selectedService;
+  String? _errorMessage;
 
   // --- Getters ---
   bool get isLoading => _isLoading;
@@ -40,29 +35,20 @@ class ProviderDetailsViewModel extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   // --- Constructor ---
-  // يتطلب DbService ومعلومات المزود
   ProviderDetailsViewModel(this._dbService, this.provider) {
-    // جلب قائمة الخدمات فور إنشاء الـ ViewModel
-    fetchProviderDetails(); // <-- 1. استخدام الاسم الجديد هنا
+    fetchProviderDetails();
   }
-
-  // --- الأفعال (Actions) ---
-
-  // **** 2. تعديل اسم الدالة هنا ****
-  // (اسمها اتغير من fetchProviderServices إلى fetchProviderDetails)
+  // ---  (Actions) ---
   Future<void> fetchProviderDetails() async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners(); // إظهار التحميل
+    notifyListeners();
 
     try {
-      // جلب الخدمات والتقييمات بالتوازي
       final results = await Future.wait([
         _dbService.getServicesForProvider(provider.id),
         _dbService.getReviewsForProvider(provider.id),
       ]);
-
-      // تعيين النتائج
       _services = results[0] as List<ProviderServiceModel>;
       _reviews = results[1] as List<ReviewModel>;
 
@@ -72,32 +58,28 @@ class ProviderDetailsViewModel extends ChangeNotifier {
       print("Error fetching provider details in ViewModel: $e");
       _errorMessage = "Could not load provider details.";
       _services = [];
-      _reviews = []; // تفريغ القوائم عند الخطأ
+      _reviews = [];
     } finally {
       _isLoading = false;
-      notifyListeners(); // إخفاء التحميل وتحديث الواجهة
+      notifyListeners();
     }
   }
   // **********************************
 
-  // دالة اختيار الخدمة
   void selectService(ProviderServiceModel service) {
     _selectedService = service;
-    notifyListeners(); // تحديث الواجهة لإظهار الاختيار وتفعيل الزر
+    notifyListeners();
   }
-
-  // دالة الانتقال لشاشة اختيار الوقت
   void proceedToBooking(BuildContext context) {
     if (_selectedService != null) {
       print("Proceeding to book: ${provider.name} - ${_selectedService!.name}");
-      // الانتقال باستخدام MaterialPageRoute وتمرير البيانات اللازمة
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => TimeSelectionView(
-            provider: provider,        // تمرير المزود
-            service: _selectedService!, // تمرير الخدمة المختارة
+            provider: provider,
+            service: _selectedService!,
           ),
-          settings: const RouteSettings(name: '/time-selection'), // اسم المسار
+          settings: const RouteSettings(name: '/time-selection'),
         ),
       );
     }

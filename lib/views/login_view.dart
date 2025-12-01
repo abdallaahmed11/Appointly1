@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/login_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:easy_localization/easy_localization.dart'; // (استيراد الترجمة)
+import 'package:Appointly/viewmodels/login_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class LoginView extends StatelessWidget {
   @override
@@ -20,8 +20,6 @@ class LoginView extends StatelessWidget {
             children: [
               _buildLogo(context),
               SizedBox(height: 32),
-
-              // (النصوص المترجمة)
               Text(
                 "login_title".tr(),
                 textAlign: TextAlign.center,
@@ -34,8 +32,6 @@ class LoginView extends StatelessWidget {
                 style: TextStyle(fontSize: 16, color: Colors.grey[600]),
               ),
               SizedBox(height: 40),
-
-              // (الحقول)
               _buildTextField(
                 controller: viewModel.emailController,
                 label: "login_email_label".tr(),
@@ -50,19 +46,15 @@ class LoginView extends StatelessWidget {
                 isPassword: true,
               ),
               SizedBox(height: 12),
-
-              // (رسالة الخطأ لو موجودة)
               if (viewModel.errorMessage != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10.0),
                   child: Text(
-                    viewModel.errorMessage!, // (رسالة الخطأ مش محتاجة ترجمة)
+                    viewModel.errorMessage!,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.red, fontSize: 14),
                   ),
                 ),
-
-              // (رابط "نسيت كلمة المرور")
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -74,16 +66,11 @@ class LoginView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 20),
-
-              // **** 1. التعديل هنا (زر تسجيل الدخول) ****
               ElevatedButton(
                 onPressed: viewModel.isLoading
                     ? null
                     : () async {
-                  // فقط قم باستدعاء دالة اللوجين
-                  // لا تقم بأي تنقل (Navigation) من هنا
                   await viewModel.login();
-                  // الـ AuthWrapper سيتكفل بالباقي
                 },
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 16),
@@ -99,7 +86,6 @@ class LoginView extends StatelessWidget {
 
               SizedBox(height: 24),
 
-              // (رابط إنشاء حساب)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -123,7 +109,6 @@ class LoginView extends StatelessWidget {
     );
   }
 
-  // (دالة اللوجو - كما هي)
   Widget _buildLogo(BuildContext context) {
     return Column(
       children: [
@@ -137,7 +122,7 @@ class LoginView extends StatelessWidget {
         ),
         SizedBox(height: 12),
         Text(
-          "Appointly", // (اسم التطبيق مترجم)
+          "Appointly",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -148,7 +133,6 @@ class LoginView extends StatelessWidget {
     );
   }
 
-  // (دالة حقل النص - كما هي)
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
@@ -160,7 +144,7 @@ class LoginView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label, // (النص جاي مترجم جاهز)
+          label,
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
         ),
         SizedBox(height: 8),

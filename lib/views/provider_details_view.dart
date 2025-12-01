@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-// استيراد الـ ViewModels والـ Models
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/models/review_model.dart';
-import 'package:ahjizzzapp/viewmodels/admin_viewmodel.dart'; // <-- 1. استيراد Admin VM
-// استيراد المصادر الأخرى
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/models/review_model.dart';
+import 'package:Appointly/viewmodels/admin_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/services/db_service.dart';
 import 'package:intl/intl.dart';
-import 'package:ahjizzzapp/views/widgets/star_rating_widget.dart'; // (ويدجت النجوم)
-import 'package:ahjizzzapp/views/manage_services_view.dart'; // <-- 2. استيراد شاشة الأدمن الجديدة
+import 'package:Appointly/views/widgets/star_rating_widget.dart';
+import 'package:Appointly/views/manage_services_view.dart';
 
 class ProviderDetailsView extends StatelessWidget {
   final ServiceProvider provider;
@@ -19,11 +17,7 @@ class ProviderDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // **** 3. قراءة AdminViewModel ****
-    // (استخدام .watch() عشان نضمن إنه تم تحميله)
     final bool isAdmin = context.watch<AdminViewModel>().isAdmin;
-    // *******************************
-
     return ChangeNotifierProvider(
       create: (ctx) => ProviderDetailsViewModel(
         ctx.read<DbService>(),
@@ -34,7 +28,6 @@ class ProviderDetailsView extends StatelessWidget {
           return Scaffold(
             body: CustomScrollView(
               slivers: <Widget>[
-                // 1. الـ AppBar
                 SliverAppBar(
                   expandedHeight: 250.0,
                   floating: false,
@@ -44,21 +37,19 @@ class ProviderDetailsView extends StatelessWidget {
                     icon: Icon(Icons.arrow_back, color: Colors.white),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
-                  // **** 4. إضافة زر الأدمن هنا ****
+
                   actions: [
-                    if (isAdmin) // <-- شرط الإظهار
+                    if (isAdmin)
                       IconButton(
-                        icon: Icon(Icons.edit_note, color: Colors.white), // أيقونة القلم
+                        icon: Icon(Icons.edit_note, color: Colors.white),
                         tooltip: 'Manage Services',
                         onPressed: () {
-                          // الانتقال لشاشة إدارة الخدمات
                           Navigator.of(context).push(MaterialPageRoute(
                             builder: (ctx) => ManageServicesView(
                               providerId: provider.id,
                               providerName: provider.name,
                             ),
                           )).then((_) {
-                            // (عند الرجوع، نحدث قائمة الخدمات)
                             print("ProviderDetailsView: Refreshing services list after admin edit...");
                             viewModel.fetchProviderDetails();
                           });
@@ -85,7 +76,6 @@ class ProviderDetailsView extends StatelessWidget {
                   ),
                 ),
 
-                // 2. المحتوى الرئيسي (كما هو)
                 viewModel.isLoading && viewModel.services.isEmpty
                     ? SliverFillRemaining(
                   child: Center(child: CircularProgressIndicator(color: kPrimaryColor)),
@@ -150,7 +140,6 @@ class ProviderDetailsView extends StatelessWidget {
                 ),
               ],
             ),
-            // (زر المتابعة كما هو)
             bottomNavigationBar: viewModel.selectedService != null
                 ? Padding(
               padding: const EdgeInsets.all(16.0),
@@ -168,7 +157,6 @@ class ProviderDetailsView extends StatelessWidget {
     );
   }
 
-  // (دالة _buildServiceList كما هي)
   Widget _buildServiceList(BuildContext context, ProviderDetailsViewModel viewModel) {
     if (viewModel.services.isEmpty && !viewModel.isLoading) {
       return Padding(
@@ -210,7 +198,6 @@ class ProviderDetailsView extends StatelessWidget {
     );
   }
 
-  // (دالة _buildReviewsSection كما هي)
   Widget _buildReviewsSection(BuildContext context, ProviderDetailsViewModel viewModel) {
     if (viewModel.reviews.isEmpty) {
       return Text(
@@ -229,7 +216,6 @@ class ProviderDetailsView extends StatelessWidget {
     );
   }
 
-  // (دالة _buildReviewCard كما هي)
   Widget _buildReviewCard(BuildContext context, ReviewModel review) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12.0),
@@ -253,7 +239,6 @@ class ProviderDetailsView extends StatelessWidget {
             ],
           ),
           SizedBox(height: 4),
-          // (استدعاء StarRating الموحد)
           StarRating(rating: review.rating, size: 16, onRatingChanged: (_){}),
           SizedBox(height: 8),
           if (review.reviewText.isNotEmpty)

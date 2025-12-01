@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
 
-// دالة مساعدة للوقت
 DateTime combineDateAndTime(DateTime date, String timeString) {
   try {
     final format = DateFormat("h:mm a");
@@ -27,9 +26,8 @@ class AlternativePaymentViewModel extends ChangeNotifier {
   final String selectedTime;
   final double totalPrice;
   final String? discountCode;
-  final String paymentMethodName; // اسم الطريقة (vodafone_cash, instapay, paypal)
+  final String paymentMethodName; //  (vodafone_cash, instapay, paypal)
 
-  // Controller واحد للمُعرف (رقم المحفظة / عنوان انستا باي / إيميل باي بال)
   final identifierController = TextEditingController();
 
   bool _isLoading = false;
@@ -63,10 +61,9 @@ class AlternativePaymentViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // 1. محاكاة وقت المعالجة (2 ثانية)
       await Future.delayed(Duration(seconds: 2));
 
-      // 2. حفظ الحجز في Firestore
+      // 2. Save the reservation in Firestore
       final String? userId = _authService.currentUser?.uid;
       if (userId == null) throw Exception("User not logged in.");
       final DateTime bookingDateTime = combineDateAndTime(selectedDate, selectedTime);
@@ -79,7 +76,7 @@ class AlternativePaymentViewModel extends ChangeNotifier {
         serviceName: service.name,
         dateTime: bookingDateTime,
         price: "\$${totalPrice.toStringAsFixed(2)}",
-        notes: "Paid via $paymentMethodName (${identifierController.text})", // حفظ تفاصيل الدفع في الملاحظات
+        notes: "Paid via $paymentMethodName (${identifierController.text})", // Save payment details in notes
         paymentMethod: paymentMethodName,
         discountCode: discountCode,
         status: 'upcoming',

@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class DiscountModel {
-  final String id; // (هو نفسه كود الخصم, e.g., "WELCOME10")
+  final String id;
   final double discountPercentage;
   final bool isActive;
 
@@ -11,7 +11,7 @@ class DiscountModel {
     required this.isActive,
   });
 
-  // دالة لتحويل بيانات Firestore إلى الموديل
+// A function to convert Firestore data to the model
   factory DiscountModel.fromFirestore(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>? ?? {};
 

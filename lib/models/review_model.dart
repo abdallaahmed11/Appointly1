@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class ReviewModel {
   final String id;
   final String userName;
-  final String providerName; // اسم المزود الذي تم تقييمه
+  final String providerName;
   final double rating;
   final String reviewText;
   final DateTime createdAt;
@@ -17,7 +17,7 @@ class ReviewModel {
     required this.createdAt,
   });
 
-  // دالة لتحويل بيانات Firestore إلى الموديل
+  // A function to convert Firestore data to the model
   factory ReviewModel.fromFirestore(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>? ?? {};
 

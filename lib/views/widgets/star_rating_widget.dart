@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 
-// هذا هو الويدجت الموحد للنجوم
 class StarRating extends StatelessWidget {
-  final double rating;                  // التقييم الحالي (عدد النجوم)
-  final ValueChanged<double>? onRatingChanged; // دالة عند الضغط (اختيارية)
-  final int starCount;                  // إجمالي عدد النجوم (عادة 5)
-  final Color color;                    // لون النجمة
-  final double size;                    // حجم الأيقونة
+  final double rating;
+  final ValueChanged<double>? onRatingChanged;
+  final int starCount;
+  final Color color;
+  final double size;
 
   StarRating({
     this.starCount = 5,
     this.rating = 0.0,
-    this.onRatingChanged, // اختياري (لو مش موجود، يبقى للعرض فقط)
+    this.onRatingChanged,
     this.color = Colors.amber,
-    this.size = 24.0,     // حجم افتراضي
+    this.size = 24.0,
   });
 
-  // دالة بناء النجمة الواحدة
   Widget buildStar(BuildContext context, int index) {
     Icon icon;
     if (index >= rating) {
@@ -27,15 +25,13 @@ class StarRating extends StatelessWidget {
       icon = Icon(Icons.star, color: color, size: size);
     }
 
-    // إذا كانت onRatingChanged موجودة (يعني للتقييم)، اجعلها قابلة للضغط
     if (onRatingChanged != null) {
       return InkResponse(
-        onTap: () => onRatingChanged!(index + 1.0), // إرسال التقييم الجديد
+        onTap: () => onRatingChanged!(index + 1.0),
         child: icon,
       );
     }
 
-    // إذا كانت onRatingChanged غير موجودة، اعرض الأيقونة فقط
     return icon;
   }
 

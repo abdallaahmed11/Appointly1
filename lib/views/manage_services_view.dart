@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/manage_services_viewmodel.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart'; // (عشان موديل الخدمة)
+import 'package:Appointly/viewmodels/manage_services_viewmodel.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
 
 class ManageServicesView extends StatelessWidget {
   final String providerId;
@@ -17,7 +17,6 @@ class ManageServicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // توفير الـ ViewModel للشاشة دي
     return ChangeNotifierProvider(
       create: (ctx) => ManageServicesViewModel(
         ctx.read<DbService>(),
@@ -31,7 +30,7 @@ class ManageServicesView extends StatelessWidget {
               bottom: PreferredSize(
                 preferredSize: Size.fromHeight(20.0),
                 child: Text(
-                  providerName, // اسم المزود
+                  providerName,
                   style: TextStyle(color: Colors.grey[600]),
                 ),
               ),
@@ -39,7 +38,6 @@ class ManageServicesView extends StatelessWidget {
             backgroundColor: kLightBackgroundColor,
             body: Column(
               children: [
-                // 1. قائمة الخدمات الحالية
                 Expanded(
                   child: viewModel.isLoading && viewModel.services.isEmpty
                       ? Center(child: CircularProgressIndicator(color: kPrimaryColor))
@@ -55,16 +53,13 @@ class ManageServicesView extends StatelessWidget {
                         trailing: IconButton(
                           icon: Icon(Icons.delete_outline, color: Colors.red),
                           onPressed: () {
-                            // تأكيد الحذف
                             _showDeleteConfirmDialog(context, viewModel, service);
                           },
                         ),
-                        // (يمكن إضافة زر تعديل هنا لاحقًا)
                       );
                     },
                   ),
                 ),
-                // 2. فورم إضافة خدمة جديدة
                 _buildAddServiceForm(context, viewModel),
               ],
             ),
@@ -74,7 +69,6 @@ class ManageServicesView extends StatelessWidget {
     );
   }
 
-  // فورم الإضافة
   Widget _buildAddServiceForm(BuildContext context, ManageServicesViewModel viewModel) {
     return Container(
       padding: const EdgeInsets.all(16.0),
@@ -118,7 +112,6 @@ class ManageServicesView extends StatelessWidget {
     );
   }
 
-  // حقل نصي مساعد
   Widget _buildTextField(TextEditingController controller, String label) {
     return TextField(
       controller: controller,
@@ -130,7 +123,6 @@ class ManageServicesView extends StatelessWidget {
     );
   }
 
-  // رسالة تأكيد الحذف
   void _showDeleteConfirmDialog(BuildContext context, ManageServicesViewModel viewModel, ProviderServiceModel service) {
     showDialog(
       context: context,

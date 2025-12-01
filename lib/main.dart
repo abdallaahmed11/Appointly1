@@ -3,34 +3,28 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
-
 // Views
-import 'package:ahjizzzapp/views/login_view.dart';
-import 'package:ahjizzzapp/views/signup_view.dart';
-import 'package:ahjizzzapp/views/reset_password_view.dart';
-import 'package:ahjizzzapp/views/dashboard_view.dart';
-import 'package:ahjizzzapp/views/booking_confirmation_view.dart';
-import 'package:ahjizzzapp/views/update_profile_view.dart';
-import 'package:ahjizzzapp/views/search_view.dart';
-import 'package:ahjizzzapp/views/add_provider_view.dart';
-
+import 'package:Appointly/views/login_view.dart';
+import 'package:Appointly/views/signup_view.dart';
+import 'package:Appointly/views/reset_password_view.dart';
+import 'package:Appointly/views/dashboard_view.dart';
+import 'package:Appointly/views/booking_confirmation_view.dart';
+import 'package:Appointly/views/update_profile_view.dart';
+import 'package:Appointly/views/search_view.dart';
+import 'package:Appointly/views/add_provider_view.dart';
 // Shared
-import 'package:ahjizzzapp/shared/app_colors.dart';
-
+import 'package:Appointly/shared/app_colors.dart';
 // Services
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
 // ViewModels
-import 'package:ahjizzzapp/viewmodels/login_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/signup_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/reset_password_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/update_profile_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/search_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/add_provider_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/admin_viewmodel.dart'; // <-- 1. استيراد AdminViewModel
-
-// import 'firebase_options.dart';
+import 'package:Appointly/viewmodels/login_viewmodel.dart';
+import 'package:Appointly/viewmodels/signup_viewmodel.dart';
+import 'package:Appointly/viewmodels/reset_password_viewmodel.dart';
+import 'package:Appointly/viewmodels/update_profile_viewmodel.dart';
+import 'package:Appointly/viewmodels/search_viewmodel.dart';
+import 'package:Appointly/viewmodels/add_provider_viewmodel.dart';
+import 'package:Appointly/viewmodels/admin_viewmodel.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -74,9 +68,6 @@ void main() async {
           ChangeNotifierProvider<AddProviderViewModel>(
             create: (context) => AddProviderViewModel(context.read<DbService>()),
           ),
-
-          // **** 2. إضافة AdminViewModel هنا ****
-          // (عشان كل التطبيق يشوفه)
           ChangeNotifierProvider<AdminViewModel>(
             create: (context) => AdminViewModel(
               context.read<DbService>(),
@@ -85,7 +76,7 @@ void main() async {
           ),
           // **********************************
         ],
-        child: MyApp(), // تشغيل التطبيق
+        child: MyApp(),
       ),
     ),
   );
@@ -97,15 +88,11 @@ class MyApp extends StatelessWidget {
     final authService = context.read<AuthService>();
 
     return MaterialApp(
-      title: 'Ahjiz App',
+      title: 'Appointly App',
       debugShowCheckedModeBanner: false,
-
-      // (إعدادات الترجمة)
       locale: context.locale,
       supportedLocales: context.supportedLocales,
       localizationsDelegates: context.localizationDelegates,
-
-      // (الثيم)
       theme: ThemeData(
         primaryColor: kPrimaryColor,
         scaffoldBackgroundColor: kLightBackgroundColor,
@@ -138,7 +125,6 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      // (التحقق من حالة المصادقة كما هو)
       home: StreamProvider<User?>.value(
         value: authService.authStateChanges,
         initialData: authService.currentUser,
@@ -146,7 +132,6 @@ class MyApp extends StatelessWidget {
         child: AuthWrapper(),
       ),
 
-      // (المسارات كما هي)
       routes: {
         '/login': (context) => LoginView(),
         '/signup': (context) => SignUpView(),
@@ -161,7 +146,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// (AuthWrapper widget كما هو)
 class AuthWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

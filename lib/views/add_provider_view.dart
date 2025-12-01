@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/add_provider_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-
+import 'package:Appointly/viewmodels/add_provider_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
 class AddProviderView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -12,7 +11,7 @@ class AddProviderView extends StatelessWidget {
       appBar: AppBar(
         title: Text('Add New Provider'),
         leading: IconButton(
-          icon: Icon(Icons.close), // زر إغلاق
+          icon: Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -53,7 +52,7 @@ class AddProviderView extends StatelessWidget {
             _buildTextField(
               controller: viewModel.priceIndicatorController,
               label: 'Price Indicator',
-              hint: 'e.g., \$25', // <-- تم إضافة \
+              hint: 'e.g., \$25',
               icon: Icons.attach_money,
             ),
             SizedBox(height: 16),
@@ -65,7 +64,6 @@ class AddProviderView extends StatelessWidget {
             ),
             SizedBox(height: 30),
 
-            // عرض رسالة الخطأ
             if (viewModel.errorMessage != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
@@ -76,7 +74,6 @@ class AddProviderView extends StatelessWidget {
                 ),
               ),
 
-            // زر الحفظ
             ElevatedButton(
               onPressed: viewModel.isSaving
                   ? null
@@ -86,7 +83,7 @@ class AddProviderView extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Provider added successfully!')),
                   );
-                  Navigator.of(context).pop(); // إغلاق الشاشة بعد الحفظ
+                  Navigator.of(context).pop();
                 }
               },
               child: viewModel.isSaving
@@ -99,7 +96,6 @@ class AddProviderView extends StatelessWidget {
     );
   }
 
-  // (ويدجت مساعد لحقل النص - مُعدل ليقبل icon)
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,

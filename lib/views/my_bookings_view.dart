@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/my_bookings_viewmodel.dart';
-import 'package:ahjizzzapp/models/booking_model.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
+import 'package:Appointly/viewmodels/my_bookings_viewmodel.dart';
+import 'package:Appointly/models/booking_model.dart';
+import 'package:Appointly/shared/app_colors.dart';
 import 'package:intl/intl.dart';
-import 'package:ahjizzzapp/views/widgets/rate_service_modal.dart';
-// استيراد شاشة تفاصيل المزود (لأن دالة bookAgain تحتاجها)
-import 'package:ahjizzzapp/views/provider_details_view.dart';
+import 'package:Appointly/views/widgets/rate_service_modal.dart';
+import 'package:Appointly/views/provider_details_view.dart';
 
 
 class MyBookingsView extends StatelessWidget {
@@ -52,7 +51,7 @@ class MyBookingsView extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     ElevatedButton(
-                      onPressed: viewModel.fetchBookings, // زر إعادة المحاولة
+                      onPressed: viewModel.fetchBookings,
                       child: Text("Retry"),
                     )
                   ],
@@ -72,7 +71,6 @@ class MyBookingsView extends StatelessWidget {
     );
   }
 
-  // --- Widget لعرض قائمة الحجوزات ---
   Widget _buildBookingList(BuildContext context, List<BookingModel> bookings, MyBookingsViewModel viewModel) {
     if (bookings.isEmpty) {
       return Center(
@@ -92,7 +90,6 @@ class MyBookingsView extends StatelessWidget {
     );
   }
 
-  // --- Widget لعرض كرت الحجز الواحد ---
   Widget _buildBookingCard(BuildContext context, BookingModel booking, MyBookingsViewModel viewModel) {
     final formattedDate = DateFormat('EEE, d MMM').format(booking.dateTime);
     final formattedTime = DateFormat('h:mm a').format(booking.dateTime);
@@ -107,7 +104,7 @@ class MyBookingsView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row( // السطر الأول: الاسم والحالة
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
@@ -118,7 +115,6 @@ class MyBookingsView extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 8),
-                // شارة الحالة
                 if (booking.status == 'upcoming')
                   _buildStatusBadge('Confirmed', Colors.green),
                 if (booking.status == 'cancelled')
@@ -130,12 +126,12 @@ class MyBookingsView extends StatelessWidget {
               ],
             ),
             SizedBox(height: 4),
-            Text( // اسم الخدمة
+            Text(
               booking.serviceName,
               style: TextStyle(color: Colors.grey[700]),
             ),
             SizedBox(height: 12),
-            Row( // التاريخ والوقت
+            Row(
               children: [
                 Icon(Icons.calendar_today, size: 16, color: Colors.grey[600]),
                 SizedBox(width: 8),
@@ -149,18 +145,17 @@ class MyBookingsView extends StatelessWidget {
             SizedBox(height: 12),
             Divider(),
             SizedBox(height: 12),
-            Row( // السطر الأخير: السعر والأزرار
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center, // لمحاذاة السعر والأزرار
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text( // السعر
+                Text(
                   booking.price,
                   style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: kPrimaryColor),
                 ),
-                // أزرار الإجراءات
                 _buildActionButtons(context, booking, viewModel),
               ],
             )
@@ -170,24 +165,20 @@ class MyBookingsView extends StatelessWidget {
     );
   }
 
-  // --- Widget لعرض أزرار الإجراءات (مُعدل) ---
   Widget _buildActionButtons(BuildContext context, BookingModel booking, MyBookingsViewModel viewModel) {
 
-    // 1. الحجز القادم (Upcoming)
     if (booking.status == 'upcoming') {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           OutlinedButton(
-            onPressed: () { /* TODO: Implement Reschedule logic */ },
+            onPressed: () {  },
             child: Text('Reschedule'),
           ),
           SizedBox(width: 8),
-          // زر الإلغاء الفعّال
           OutlinedButton(
             onPressed: () {
-              // (يمكن إضافة تأكيد هنا)
-              viewModel.cancelBooking(booking.id); // استدعاء دالة الإلغاء
+              viewModel.cancelBooking(booking.id);
             },
             child: Text('Cancel'),
             style: OutlinedButton.styleFrom(
@@ -199,59 +190,45 @@ class MyBookingsView extends StatelessWidget {
       );
     }
 
-    // 2. الحجز المكتمل (Completed - لم يُقيّم بعد)
     else if (booking.status == 'completed') {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // زر التقييم الفعّال
           OutlinedButton(
             onPressed: () {
-              // إظهار الـ Modal وتمرير البيانات اللازمة
               showRateServiceModal(
                 context,
                 bookingId: booking.id,
-                providerId: booking.providerId, // <-- تمرير الـ ID الحقيقي
+                providerId: booking.providerId,
                 providerName: booking.providerName,
               );
             },
             child: Text('Rate Service'),
           ),
           SizedBox(width: 8),
-          // **** زر "احجز مرة أخرى" (الجديد) ****
           ElevatedButton(
             onPressed: () {
-              // استدعاء الدالة الجديدة في الـ ViewModel
               viewModel.bookAgain(context, booking);
             },
             child: Text('Book Again'),
           ),
-          // **********************************
         ],
       );
     }
-
-    // 3. الحجز الملغى (Cancelled) أو المقيم (Rated)
     else if (booking.status == 'cancelled' || booking.status == 'rated') {
-      // يعرض "Book Again" فقط
-      // **** زر "احجز مرة أخرى" (الجديد) ****
       return ElevatedButton(
         onPressed: () {
-          // استدعاء الدالة الجديدة في الـ ViewModel
           viewModel.bookAgain(context, booking);
         },
         child: Text('Book Again'),
       );
-      // **********************************
     }
 
-    // حالة غير معروفة
     else {
-      return SizedBox.shrink(); // عنصر فارغ
+      return SizedBox.shrink();
     }
   }
 
-  // --- Widget لشارة الحالة (Status Badge) ---
   Widget _buildStatusBadge(String text, Color color) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),

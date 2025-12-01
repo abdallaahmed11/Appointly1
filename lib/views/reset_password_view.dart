@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/reset_password_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
+import 'package:Appointly/viewmodels/reset_password_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
 
 class ResetPasswordView extends StatelessWidget {
   @override
@@ -18,7 +18,7 @@ class ResetPasswordView extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
-              'Back to Login', // [cite: 24]
+              'Back to Login',
               style: TextStyle(color: Colors.black, fontSize: 16),
             ),
           ),
@@ -33,13 +33,13 @@ class ResetPasswordView extends StatelessWidget {
                   SizedBox(height: 32),
 
                   Text(
-                    'Reset Password', // [cite: 26]
+                    'Reset Password',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    "Enter your email address and we'll send you a link to reset your password.", // [cite: 27]
+                    "Enter your email address and we'll send you a link to reset your password.",
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                   ),
@@ -47,13 +47,12 @@ class ResetPasswordView extends StatelessWidget {
 
                   _buildTextField(
                     controller: viewModel.emailController,
-                    label: 'Email', // [cite: 28]
-                    hint: 'your.email@example.com', // [cite: 29]
+                    label: 'Email',
+                    hint: 'your.email@example.com',
                     keyboardType: TextInputType.emailAddress,
                   ),
                   SizedBox(height: 20),
 
-                  // رسالة الخطأ أو النجاح
                   if (viewModel.errorMessage != null)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10.0),
@@ -75,7 +74,6 @@ class ResetPasswordView extends StatelessWidget {
 
                   SizedBox(height: 10),
 
-                  // زر الإرسال
                   ElevatedButton(
                     onPressed: viewModel.isLoading
                         ? null
@@ -93,7 +91,7 @@ class ResetPasswordView extends StatelessWidget {
                     child: viewModel.isLoading
                         ? CircularProgressIndicator(color: Colors.white)
                         : Text(
-                      'Send Reset Link', // [cite: 30]
+                      'Send Reset Link',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -106,7 +104,6 @@ class ResetPasswordView extends StatelessWidget {
     );
   }
 
-  // --- (نفس الـ Widgets المساعدة) ---
 
   Widget _buildLogo() {
     return Column(
@@ -121,7 +118,7 @@ class ResetPasswordView extends StatelessWidget {
         ),
         SizedBox(height: 12),
         Text(
-          'Appointly', // [cite: 25]
+          'Appointly',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -157,7 +154,6 @@ class ResetPasswordView extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Colors.grey[300]!),
             ),
-            // (يمكنك إضافة باقي خصائص الـ border)
           ),
         ),
       ],

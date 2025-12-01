@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-// استيراد الموديلات
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/models/discount_model.dart';
-// استيراد الخدمات
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-// (لم نعد بحاجة لاستيراد CreditCardPaymentView)
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/models/discount_model.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
 
-// (دالة combineDateAndTime المساعدة كما هي)
 DateTime combineDateAndTime(DateTime date, String timeString) {
   try {
     final format = DateFormat("h:mm a");
@@ -26,14 +22,10 @@ enum PaymentMethod { payOnArrival, payOnline }
 class BookingPaymentViewModel extends ChangeNotifier {
   final DbService _dbService;
   final AuthService _authService;
-
-  // (البيانات المستلمة كما هي)
   final ServiceProvider provider;
   final ProviderServiceModel service;
   final DateTime selectedDate;
   final String selectedTime;
-
-  // (الحالة والـ Controllers كما هي)
   final notesController = TextEditingController();
   final discountController = TextEditingController();
   PaymentMethod _selectedPaymentMethod = PaymentMethod.payOnArrival;
@@ -43,7 +35,6 @@ class BookingPaymentViewModel extends ChangeNotifier {
   bool _isVerifyingDiscount = false;
   String? _discountMessage;
 
-  // (Getters كما هي)
   PaymentMethod get selectedPaymentMethod => _selectedPaymentMethod;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -70,7 +61,6 @@ class BookingPaymentViewModel extends ChangeNotifier {
     return originalPrice - discountAmount;
   }
 
-  // (Constructor كما هو)
   BookingPaymentViewModel(this._dbService, this._authService, {
     required this.provider,
     required this.service,
@@ -78,7 +68,6 @@ class BookingPaymentViewModel extends ChangeNotifier {
     required this.selectedTime,
   });
 
-  // (دالة selectPaymentMethod كما هي)
   void selectPaymentMethod(PaymentMethod method) {
     if (_selectedPaymentMethod != method) {
       _selectedPaymentMethod = method;
@@ -86,7 +75,6 @@ class BookingPaymentViewModel extends ChangeNotifier {
     }
   }
 
-  // (دالة validateDiscountCode كما هي)
   Future<void> validateDiscountCode() async {
     if (discountController.text.trim().isEmpty) {
       _discountMessage = "Please enter a code.";
@@ -116,7 +104,6 @@ class BookingPaymentViewModel extends ChangeNotifier {
     }
   }
 
-  // (دالة "الدفع عند الوصول")
   Future<bool> submitPayOnArrivalBooking() async {
     _isLoading = true;
     _errorMessage = null;
@@ -136,7 +123,7 @@ class BookingPaymentViewModel extends ChangeNotifier {
         dateTime: bookingDateTime,
         price: "\$${totalPrice.toStringAsFixed(2)}",
         notes: notesController.text.trim().isEmpty ? null : notesController.text.trim(),
-        paymentMethod: "pay_on_arrival", // <-- تحديد طريقة الدفع
+        paymentMethod: "pay_on_arrival",
         discountCode: _appliedDiscount?.id,
         status: 'upcoming',
       );
@@ -155,19 +142,17 @@ class BookingPaymentViewModel extends ChangeNotifier {
     }
   }
 
-  // **** دالة جديدة: "محاكاة الدفع الأونلاين" ****
-  // (هذه الدالة ستقوم بالحجز بعد محاكاة الدفع)
+  // (This function will make the reservation after simulating the payment)
   Future<bool> submitOnlinePaymentSimulation() async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners(); // إظهار التحميل (سيغطي الشاشة كلها)
+    notifyListeners();
 
     try {
-      // 1. محاكاة وقت الاتصال بالبنك (ننتظر ثانيتين)
       await Future.delayed(Duration(seconds: 2));
       print("Payment Simulation Successful!");
 
-      // 2. بما أن الدفع "نجح"، قم بإنشاء الحجز في Firestore
+      // Since the payment was successful, create the reservation in Firestore
       final String? userId = _authService.currentUser?.uid;
       if (userId == null) throw Exception("User not logged in.");
       final DateTime bookingDateTime = combineDateAndTime(selectedDate, selectedTime);
@@ -179,9 +164,9 @@ class BookingPaymentViewModel extends ChangeNotifier {
         serviceId: service.id,
         serviceName: service.name,
         dateTime: bookingDateTime,
-        price: "\$${totalPrice.toStringAsFixed(2)}", // السعر النهائي
+        price: "\$${totalPrice.toStringAsFixed(2)}",
         notes: notesController.text.trim().isEmpty ? null : notesController.text.trim(),
-        paymentMethod: "online_paid", // <-- تحديد أنه تم الدفع أونلاين
+        paymentMethod: "online_paid",
         discountCode: _appliedDiscount?.id,
         status: 'upcoming',
       );
@@ -189,14 +174,14 @@ class BookingPaymentViewModel extends ChangeNotifier {
       print("Booking Saved to Firestore after successful payment!");
       _isLoading = false;
       notifyListeners();
-      return true; // نجح الدفع والحجز
+      return true;
 
     } catch (e) {
       print("Error submitting online payment: $e");
       _isLoading = false;
       _errorMessage = "An error occurred: ${e.toString().replaceFirst('Exception: ', '')}";
       notifyListeners();
-      return false; // فشل الدفع أو الحجز
+      return false;
     }
   }
   // **********************************

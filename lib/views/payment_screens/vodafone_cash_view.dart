@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/alternative_payment_viewmodel.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/views/booking_confirmation_view.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/viewmodels/alternative_payment_viewmodel.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/views/booking_confirmation_view.dart';
 
 class VodafoneCashView extends StatelessWidget {
   final ServiceProvider provider;
@@ -23,7 +23,6 @@ class VodafoneCashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // اللون المميز لفودافون
     final Color vfColor = Color(0xFFE60000);
 
     return ChangeNotifierProvider(
@@ -46,11 +45,9 @@ class VodafoneCashView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // اللوجو (أيقونة مؤقتة)
                   Icon(Icons.phone_android, size: 80, color: vfColor),
                   SizedBox(height: 20),
 
-                  // السعر
                   Text(
                     "Total Amount: \$${totalPrice.toStringAsFixed(2)}",
                     textAlign: TextAlign.center,
@@ -58,7 +55,6 @@ class VodafoneCashView extends StatelessWidget {
                   ),
                   SizedBox(height: 40),
 
-                  // حقل الإدخال
                   TextField(
                     controller: viewModel.identifierController,
                     keyboardType: TextInputType.phone,
@@ -83,7 +79,6 @@ class VodafoneCashView extends StatelessWidget {
 
                   SizedBox(height: 10),
 
-                  // زر الدفع
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: vfColor,

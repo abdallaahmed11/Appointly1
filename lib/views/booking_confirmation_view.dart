@@ -1,18 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart'; // لاستخدام اللون الأساسي
+import 'package:Appointly/shared/app_colors.dart';
 
 class BookingConfirmationView extends StatelessWidget {
-  // (اختياري: يمكن استقبال بيانات الحجز هنا لعرضها لو أردنا)
-  // final String providerName;
-  // final String serviceName;
-  // final DateTime dateTime;
-
-  // const BookingConfirmationView({
-  //   Key? key,
-  //   required this.providerName,
-  //   required this.serviceName,
-  //   required this.dateTime,
-  // }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +14,6 @@ class BookingConfirmationView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. أيقونة علامة الصح الكبيرة
               Icon(
                 Icons.check_circle_outline_rounded,
                 color: kPrimaryColor,
@@ -33,7 +21,6 @@ class BookingConfirmationView extends StatelessWidget {
               ),
               SizedBox(height: 32),
 
-              // 2. رسالة التأكيد
               Text(
                 'Booking Confirmed!',
                 textAlign: TextAlign.center,
@@ -53,16 +40,9 @@ class BookingConfirmationView extends StatelessWidget {
               ),
               SizedBox(height: 40),
 
-              // (اختياري: عرض ملخص بسيط للحجز هنا)
-              // Text('Provider: $providerName'),
-              // Text('Service: $serviceName'),
-              // Text('Date & Time: ...'),
-              // SizedBox(height: 40),
 
-              // 3. زر العودة للرئيسية
               ElevatedButton(
                 onPressed: () {
-                  // العودة للشاشة الرئيسية (الداشبورد) وحذف كل الشاشات السابقة في رحلة الحجز
                   Navigator.of(context).popUntil((route) => route.settings.name == '/dashboard' || route.isFirst);
                 },
                 style: ElevatedButton.styleFrom(

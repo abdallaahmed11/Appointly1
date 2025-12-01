@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/update_profile_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
+import 'package:Appointly/viewmodels/update_profile_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
 
 class UpdateProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // (الـ ViewModel تم توفيره في main.dart)
     final viewModel = context.watch<UpdateProfileViewModel>();
 
     return Scaffold(
@@ -19,24 +18,21 @@ class UpdateProfileView extends StatelessWidget {
       ),
       backgroundColor: kLightBackgroundColor,
       body: viewModel.isLoading
-          ? Center(child: CircularProgressIndicator(color: kPrimaryColor)) // تحميل أول مرة
+          ? Center(child: CircularProgressIndicator(color: kPrimaryColor))
           : SingleChildScrollView(
         padding: EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // --- حقل الإيميل (للقراءة فقط) ---
             _buildTextField(
-              // استخدام controller مؤقت لعرض الإيميل فقط
               controller: TextEditingController(text: viewModel.userEmail),
               label: 'Email Address',
               hint: '',
               icon: Icons.email_outlined,
-              enabled: false, // <-- جعله غير قابل للتعديل
+              enabled: false,
             ),
             SizedBox(height: 20),
 
-            // --- حقل الاسم ---
             _buildTextField(
               controller: viewModel.nameController,
               label: 'Full Name',
@@ -45,7 +41,6 @@ class UpdateProfileView extends StatelessWidget {
             ),
             SizedBox(height: 20),
 
-            // --- حقل الهاتف ---
             _buildTextField(
               controller: viewModel.phoneController,
               label: 'Phone Number',
@@ -55,7 +50,6 @@ class UpdateProfileView extends StatelessWidget {
             ),
             SizedBox(height: 20),
 
-            // --- حقل المدينة ---
             _buildTextField(
               controller: viewModel.cityController,
               label: 'City',
@@ -64,17 +58,15 @@ class UpdateProfileView extends StatelessWidget {
             ),
             SizedBox(height: 20),
 
-            // --- حقل النبذة ---
             _buildTextField(
               controller: viewModel.bioController,
               label: 'Bio / About Me',
               hint: 'Tell us something about yourself...',
               icon: Icons.edit_outlined,
-              maxLines: 3, // جعله متعدد الأسطر
+              maxLines: 3,
             ),
             SizedBox(height: 30),
 
-            // عرض رسالة الخطأ
             if (viewModel.errorMessage != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
@@ -85,9 +77,7 @@ class UpdateProfileView extends StatelessWidget {
                 ),
               ),
 
-            // زر الحفظ
             ElevatedButton(
-              // استخدام isSaving للتحميل عند الحفظ
               onPressed: viewModel.isSaving
                   ? null
                   : () async {
@@ -96,7 +86,6 @@ class UpdateProfileView extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Profile updated successfully!')),
                   );
-                  // إرجاع 'true' لإعلام شاشة Profile بالتحديث
                   Navigator.of(context).pop(true);
                 }
               },
@@ -110,7 +99,6 @@ class UpdateProfileView extends StatelessWidget {
     );
   }
 
-  // (ويدجت مساعد لحقل النص - مُعدل ليقبل maxLines و enabled)
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
@@ -118,7 +106,7 @@ class UpdateProfileView extends StatelessWidget {
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
     int maxLines = 1,
-    bool enabled = true, // <-- إضافة بارامتر enabled
+    bool enabled = true,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,13 +119,13 @@ class UpdateProfileView extends StatelessWidget {
         TextField(
           controller: controller,
           keyboardType: keyboardType,
-          maxLines: maxLines, // تحديد عدد الأسطر
-          enabled: enabled,   // تحديد إذا كان قابل للتعديل
+          maxLines: maxLines,
+          enabled: enabled,
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: Icon(icon, color: Colors.grey[600]),
             filled: true,
-            fillColor: enabled ? Colors.white : Colors.grey[100], // لون مختلف إذا كان معطل
+            fillColor: enabled ? Colors.white : Colors.grey[100],
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Colors.grey[300]!),
@@ -150,7 +138,7 @@ class UpdateProfileView extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: kPrimaryColor, width: 2),
             ),
-            disabledBorder: OutlineInputBorder( // شكل الحقل وهو معطل
+            disabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Colors.grey[200]!),
             ),

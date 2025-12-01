@@ -1,22 +1,18 @@
-import 'package:ahjizzzapp/views/payment_screens/instapay_view.dart';
-import 'package:ahjizzzapp/views/payment_screens/paypal_view.dart';
-import 'package:ahjizzzapp/views/payment_screens/vodafone_cash_view.dart';
+import 'package:Appointly/views/payment_screens/instapay_view.dart';
+import 'package:Appointly/views/payment_screens/paypal_view.dart';
+import 'package:Appointly/views/payment_screens/vodafone_cash_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-// (باقي الـ imports كما هي)
-import 'package:ahjizzzapp/viewmodels/booking_payment_viewmodel.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/viewmodels/provider_details_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/services/auth_service.dart';
-import 'package:ahjizzzapp/services/db_service.dart';
-import 'package:ahjizzzapp/views/booking_confirmation_view.dart';
-
+import 'package:Appointly/viewmodels/booking_payment_viewmodel.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/viewmodels/provider_details_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/services/auth_service.dart';
+import 'package:Appointly/services/db_service.dart';
+import 'package:Appointly/views/booking_confirmation_view.dart';
 import 'credit_card_payment_view.dart';
-// (لم نعد بحاجة لـ CreditCardPaymentView)
 
 class BookingPaymentView extends StatelessWidget {
-  // (الـ constructor كما هو)
   final ServiceProvider provider;
   final ProviderServiceModel service;
   final DateTime selectedDate;
@@ -91,7 +87,7 @@ class BookingPaymentView extends StatelessWidget {
                   _buildPaymentOption(
                     context: context,
                     title: 'Pay Online',
-                    subtitle: 'Credit Card, Vodafone Cash, InstaPay', // <-- تعديل النص
+                    subtitle: 'Credit Card, Vodafone Cash, InstaPay',
                     value: PaymentMethod.payOnline,
                     groupValue: viewModel.selectedPaymentMethod,
                     onChanged: (method) => viewModel.selectPaymentMethod(method!),
@@ -111,19 +107,15 @@ class BookingPaymentView extends StatelessWidget {
               ),
             ),
 
-            // **** 2. تعديل الزر السفلي ****
             bottomNavigationBar: Padding(
               padding: const EdgeInsets.all(16.0),
               child: ElevatedButton(
                 onPressed: viewModel.isLoading
-                    ? null // تعطيل الزر أثناء تحميل أي عملية
+                    ? null
                     : () async {
-                  // تحديد الإجراء بناءً على طريقة الدفع
                   if (viewModel.selectedPaymentMethod == PaymentMethod.payOnline) {
-                    // 1. إذا اختار الدفع أونلاين، اظهر النافذة المنبثقة
                     _showPaymentOptionsSheet(context, viewModel);
                   } else {
-                    // 2. إذا اختار الدفع عند الوصول، أكد الحجز مباشرة
                     bool success = await viewModel.submitPayOnArrivalBooking();
                     if (success && context.mounted) {
                       Navigator.of(context).pushAndRemoveUntil(
@@ -142,21 +134,18 @@ class BookingPaymentView extends StatelessWidget {
                 child: viewModel.isLoading
                     ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
                     : Text(
-                  // تغيير النص بناءً على طريقة الدفع
                     viewModel.selectedPaymentMethod == PaymentMethod.payOnline
                         ? 'Proceed to Payment (\$${viewModel.totalPrice.toStringAsFixed(2)})'
                         : 'Confirm Booking'
                 ),
               ),
             ),
-            // **********************************
           );
         },
       ),
     );
   }
 
-  // --- (كل الدوال المساعدة كما هي) ---
   Widget _buildBookingSummaryCard(BookingPaymentViewModel viewModel) {
     return Card(
       elevation: 2,
@@ -327,12 +316,10 @@ class BookingPaymentView extends StatelessWidget {
     );
   }
 
-  // **** 3. دالة جديدة: إظهار النافذة المنبثقة لاختيار الدفع ****
   void _showPaymentOptionsSheet(BuildContext context, BookingPaymentViewModel viewModel) {
-    // دالة مساعدة للانتقال للشاشة المناسبة
     void _navigateToPayment(Widget paymentScreen) {
-      Navigator.of(context).pop(); // 1. إغلاق الـ BottomSheet
-      Navigator.of(context).push(  // 2. فتح شاشة الدفع المحددة
+      Navigator.of(context).pop();
+      Navigator.of(context).push(
         MaterialPageRoute(builder: (context) => paymentScreen),
       );
     }

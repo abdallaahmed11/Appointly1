@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/profile_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:easy_localization/easy_localization.dart'; // <-- 1. استيراد المكتبة
+import 'package:Appointly/viewmodels/profile_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // استخدام .watch للاستماع للتغييرات (مثل تحديث الاسم)
     final viewModel = context.watch<ProfileViewModel>();
 
     return Scaffold(
       backgroundColor: kLightBackgroundColor,
-
-      // (الـ AppBar كما هو)
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(90.0),
         child: AppBar(
@@ -26,7 +23,6 @@ class ProfileView extends StatelessWidget {
               child: Center(
                 child: Row(
                   children: [
-                    // (دائرة الأحرف الأولى)
                     CircleAvatar(
                       radius: 24,
                       backgroundColor: Colors.white.withOpacity(0.3),
@@ -38,17 +34,16 @@ class ProfileView extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 16),
-                    // (الاسم والإيميل)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          viewModel.userName, // (ده متغير، مش هيترجم)
+                          viewModel.userName,
                           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
                         ),
                         Text(
-                          viewModel.userEmail, // (ده متغير، مش هيترجم)
+                          viewModel.userEmail,
                           style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14),
                         ),
                       ],
@@ -61,12 +56,10 @@ class ProfileView extends StatelessWidget {
         ),
       ),
 
-      // **** 2. ترجمة الجسم (Body) ****
       body: ListView(
         padding: EdgeInsets.symmetric(vertical: 20),
         children: [
-          // --- قسم الحساب (Account) ---
-          _buildSectionTitle(context, 'Account'), // (هنعدل الدالة دي)
+          _buildSectionTitle(context, 'Account'),
           _buildProfileOptionCard(
             icon: Icons.person_outline,
             title: 'profile_update'.tr(), // "Update Profile"
@@ -80,37 +73,30 @@ class ProfileView extends StatelessWidget {
           _buildProfileOptionCard(
             icon: Icons.payment,
             title: 'profile_payments'.tr(), // "Payment Methods"
-            onTap: () { /* TODO: Navigate */ },
+            onTap: () {  },
           ),
-
-          // --- قسم التفضيلات (Preferences) ---
           _buildSectionTitle(context, 'Preferences'),
           _buildNotificationToggle(viewModel),
-          // **** 3. تعديل ويدجت اللغة ****
-          _buildLanguageSelector(context, viewModel), // تمرير context
-          // **************************
+          _buildLanguageSelector(context, viewModel),
 
-          // --- قسم الدعم (Support) ---
           _buildSectionTitle(context, 'Support'),
           _buildProfileOptionCard(
             icon: Icons.help_outline,
             title: 'profile_help'.tr(), // "Help Center"
-            onTap: () { /* TODO: Navigate */ },
+            onTap: () {  },
           ),
           _buildProfileOptionCard(
             icon: Icons.support_agent,
             title: 'profile_contact'.tr(), // "Contact Support"
-            onTap: () { /* TODO: Navigate */ },
+            onTap: () {  },
           ),
 
-          // --- زر تسجيل الخروج ---
           SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: TextButton.icon(
               onPressed: () async {
                 await viewModel.logout();
-                // (الـ AuthWrapper سيتكفل بالباقي)
               },
               icon: Icon(Icons.logout, color: Colors.red),
               label: Text(
@@ -129,22 +115,16 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  // --- (تعديل الدوال المساعدة) ---
-
-  // (دالة عنوان القسم - معدلة عشان تقبل context لو احتجنا نترجم العنوان نفسه)
   Widget _buildSectionTitle(BuildContext context, String titleKey) {
-    // (حالياً هنسيبها زي ما هي، بس جاهزة للترجمة لو ضفنا المفاتيح)
-    // final String title = titleKey.tr();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Text(
-        titleKey, // (هنفترض إن العناوين دي مش محتاجة ترجمة حالياً)
+        titleKey,
         style: TextStyle(fontSize: 14, color: Colors.grey[600], fontWeight: FontWeight.w500),
       ),
     );
   }
 
-  // (دالة كرت الخيارات - معدلة عشان تقبل عنوان مترجم جاهز)
   Widget _buildProfileOptionCard({required IconData icon, required String title, required VoidCallback onTap}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
@@ -154,7 +134,7 @@ class ProfileView extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: ListTile(
           leading: Icon(icon, color: Colors.grey[700]),
-          title: Text(title, style: TextStyle(fontWeight: FontWeight.w500)), // (النص جاي مترجم جاهز)
+          title: Text(title, style: TextStyle(fontWeight: FontWeight.w500)),
           trailing: Icon(Icons.chevron_right, color: Colors.grey[400]),
           onTap: onTap,
         ),
@@ -162,7 +142,6 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  // (دالة زر الإشعارات - معدلة لترجمة النص)
   Widget _buildNotificationToggle(ProfileViewModel viewModel) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
@@ -186,7 +165,6 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  // **** 4. تعديل ويدجت اختيار اللغة ****
   Widget _buildLanguageSelector(BuildContext context, ProfileViewModel viewModel) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
@@ -210,16 +188,14 @@ class ProfileView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 8),
-              // الأزرار الفعلية
               Row(
                 children: [
                   Expanded(
-                    // زر الإنجليزية
                     child: _buildLanguageButton(
                         context,
                         viewModel,
                         'English',
-                        'en' // كود اللغة
+                        'en'
                     ),
                   ),
                   SizedBox(width: 10),
@@ -229,7 +205,7 @@ class ProfileView extends StatelessWidget {
                         context,
                         viewModel,
                         'العربية',
-                        'ar' // كود اللغة
+                        'ar'
                     ),
                   ),
                 ],
@@ -241,13 +217,10 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  // (دالة زر اللغة - معدلة لتستدعي الدالة الجديدة)
   Widget _buildLanguageButton(BuildContext context, ProfileViewModel viewModel, String label, String languageCode) {
-    // معرفة اللغة النشطة حالياً من المكتبة
     bool isSelected = context.locale.languageCode == languageCode;
 
     return OutlinedButton(
-      // استدعاء الدالة الجديدة في الـ ViewModel وتمرير الكود 'ar' أو 'en'
       onPressed: () => viewModel.changeLanguage(context, languageCode),
       style: OutlinedButton.styleFrom(
         backgroundColor: isSelected ? kPrimaryColor : Colors.white,

@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ahjizzzapp/viewmodels/home_viewmodel.dart';
-import 'package:ahjizzzapp/viewmodels/admin_viewmodel.dart'; // <-- استيراد AdminViewModel
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/views/notifications_view.dart';
-import 'package:ahjizzzapp/views/service_list_view.dart';
-import 'package:ahjizzzapp/views/provider_details_view.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-import 'package:ahjizzzapp/models/top_rated_provider.dart';
-// (لا نحتاج استيراد search_view.dart هنا لأننا نستخدم المسار)
+import 'package:Appointly/viewmodels/home_viewmodel.dart';
+import 'package:Appointly/viewmodels/admin_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/views/notifications_view.dart';
+import 'package:Appointly/views/service_list_view.dart';
+import 'package:Appointly/views/provider_details_view.dart';
+import 'package:Appointly/models/service_provider.dart';
 
 class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<HomeViewModel>();
-    final adminViewModel = context.watch<AdminViewModel>(); // <-- الوصول لـ AdminViewModel
+    final adminViewModel = context.watch<AdminViewModel>();
 
     return Scaffold(
       appBar: AppBar(
@@ -35,13 +33,11 @@ class HomeView extends StatelessWidget {
           ],
         ),
         actions: [
-          // **** 1. تعديل زر الأدمن ****
           if (adminViewModel.isAdmin) // <-- شرط الإظهار
             IconButton(
-              icon: Icon(Icons.add_circle, color: kPrimaryColor, size: 28), // تكبير الأيقونة
+              icon: Icon(Icons.add_circle, color: kPrimaryColor, size: 28),
               onPressed: () {
                 print("Admin: Navigating to Add New Service Screen");
-                // الانتقال للشاشة الجديدة باستخدام المسار (Route)
                 Navigator.of(context).pushNamed('/add-provider');
               },
               tooltip: "Add New Service",
@@ -66,14 +62,12 @@ class HomeView extends StatelessWidget {
         ],
       ),
       backgroundColor: kLightBackgroundColor,
-      // (باقي كود الـ body والـ RefreshIndicator كما هو)
       body: viewModel.isLoading
           ? Center(child: CircularProgressIndicator(color: kPrimaryColor))
           : RefreshIndicator(
         onRefresh: () async {
-          // تحديث بيانات الهوم والأدمن معاً
           await viewModel.fetchData();
-          await adminViewModel.checkUserRole(); // (اختياري: للتأكد من الدور)
+          await adminViewModel.checkUserRole();
         },
         color: kPrimaryColor,
         child: SingleChildScrollView(
@@ -95,8 +89,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
-  // --- (كل الدوال المساعدة لبناء الواجهة كما هي) ---
 
   Widget _buildSearchAndFilters(BuildContext context, HomeViewModel viewModel) {
     return Padding(

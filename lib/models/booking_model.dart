@@ -5,7 +5,7 @@ enum BookingStatus { upcoming, completed, cancelled }
 
 class BookingModel {
   final String id;
-  final String providerId; // <-- تمت إضافة هذا الحقل
+  final String providerId;
   final String providerName;
   final String serviceName;
   final DateTime dateTime; // Used for display
@@ -14,7 +14,7 @@ class BookingModel {
 
   BookingModel({
     required this.id,
-    required this.providerId, // <-- تمت إضافته
+    required this.providerId,
     required this.providerName,
     required this.serviceName,
     required this.dateTime,
@@ -32,7 +32,7 @@ class BookingModel {
 
     return BookingModel(
       id: doc.id, // Use Firestore document ID
-      providerId: data['providerId'] ?? 'unknown_id', // <-- تمت إضافته
+      providerId: data['providerId'] ?? 'unknown_id',
       providerName: data['providerName'] ?? 'Unknown Provider',
       serviceName: data['serviceName'] ?? 'Unknown Service',
       dateTime: bookingDateTime,

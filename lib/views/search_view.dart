@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:ahjizzzapp/viewmodels/search_viewmodel.dart';
-import 'package:ahjizzzapp/shared/app_colors.dart';
-import 'package:ahjizzzapp/models/service_provider.dart';
-// استيراد شاشة تفاصيل المزود (للانتقال إليها)
-import 'package:ahjizzzapp/views/provider_details_view.dart';
+import 'package:Appointly/viewmodels/search_viewmodel.dart';
+import 'package:Appointly/shared/app_colors.dart';
+import 'package:Appointly/models/service_provider.dart';
+import 'package:Appointly/views/provider_details_view.dart';
 
 class SearchView extends StatelessWidget {
   @override
@@ -13,33 +12,26 @@ class SearchView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        // شريط البحث الحقيقي
         title: TextField(
-          controller: null, // (الـ ViewModel هو اللي بيدير النص)
-          autofocus: true, // فتح الكيبورد تلقائياً
+          controller: null,
+          autofocus: true,
           decoration: InputDecoration(
             hintText: 'Search for services or providers...',
-            border: InputBorder.none, // بدون خط سفلي
+            border: InputBorder.none,
             hintStyle: TextStyle(color: Colors.grey[600]),
           ),
           onChanged: (query) {
-            // إرسال كل تغيير في النص للـ ViewModel
             viewModel.onSearchChanged(query);
           },
         ),
-        backgroundColor: Colors.white, // خلفية بيضاء للـ AppBar
+        backgroundColor: Colors.white,
         elevation: 1,
-        // زر مسح البحث (يظهر فقط إذا كان هناك نص)
         actions: [
           if (viewModel.query.isNotEmpty)
             IconButton(
               icon: Icon(Icons.close, color: Colors.grey[700]),
               onPressed: () {
-                // (سنحتاج لإضافة controller في الـ VM لمسح النص)
-                // viewModel.clearSearch();
-                // (الحل البديل حالياً هو استدعاء onSearchChanged بنص فارغ)
                 viewModel.onSearchChanged('');
-                // (لإخفاء الكيبورد - يتطلب controller)
               },
             )
         ],
@@ -49,15 +41,12 @@ class SearchView extends StatelessWidget {
     );
   }
 
-  // دالة بناء الجسم (Body)
   Widget _buildBody(BuildContext context, SearchViewModel viewModel) {
     if (viewModel.isLoading) {
-      // 1. عرض مؤشر التحميل
       return Center(child: CircularProgressIndicator(color: kPrimaryColor));
     }
 
     if (viewModel.query.isEmpty) {
-      // 2. عرض رسالة افتراضية قبل البحث
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -71,7 +60,6 @@ class SearchView extends StatelessWidget {
     }
 
     if (viewModel.results.isEmpty) {
-      // 3. عرض رسالة إذا لم يتم العثور على نتائج
       return Center(
         child: Text(
           'No results found for "${viewModel.query}"',
@@ -80,19 +68,16 @@ class SearchView extends StatelessWidget {
       );
     }
 
-    // 4. عرض قائمة النتائج (سنستخدم نفس كرت "Top Rated" من HomeView)
     return ListView.builder(
       padding: EdgeInsets.all(16),
       itemCount: viewModel.results.length,
       itemBuilder: (context, index) {
         final provider = viewModel.results[index];
-        // (يمكنك استخدام كرت ServiceProvider العادي من ServiceListView أيضاً)
         return _buildProviderCard(context, provider);
       },
     );
   }
 
-  // (استخدمنا نفس الكرت من ServiceListView لتوحيد الشكل)
   Widget _buildProviderCard(BuildContext context, ServiceProvider provider) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -102,7 +87,6 @@ class SearchView extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          // الانتقال لشاشة التفاصيل عند الضغط على النتيجة
           print("Navigating to details for provider: ${provider.name}");
           Navigator.of(context).push(
             MaterialPageRoute(
